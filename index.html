@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffca16" />
+  <title>Bem-vindo - Casa Vital Supermercado</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="title">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Casa Vital Supermercado" class="logo" />
+      </div>
+
+      <div class="status" aria-label="Conexão liberada">
+        <span class="check" aria-hidden="true">✓</span>
+        <span>Wi-Fi conectado com sucesso!</span>
+      </div>
+
+      <h1 id="title">Seja bem-vindo!</h1>
+      <p class="subtitle">Aproveite sua conexão e fique por dentro das novidades do Casa Vital Supermercado.</p>
+
+      <div class="invite">
+        <div class="whatsapp-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.4 28.6l6.37-1.67A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.96 0-3.88-.52-5.56-1.5l-.4-.24-3.78.99 1.01-3.68-.26-.42a10.38 10.38 0 1 1 8.99 4.85Zm5.7-7.77c-.31-.16-1.84-.91-2.13-1.01-.29-.1-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.49-1.54-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.51 1.8.65.76.24 1.45.21 2 .13.61-.09 1.84-.75 2.1-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/>
+          </svg>
+        </div>
+        <h2>Nosso grupo no WhatsApp</h2>
+        <p>Em breve, você poderá entrar no grupo do Casa Vital Supermercado e receber ofertas, promoções e novidades.</p>
+        <a class="whatsapp-button" href="#" target="_blank" rel="noopener noreferrer">
+          <span>LINK DO WHATSAPP EM BREVE</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="countdown" aria-live="polite">Esta página será fechada em <strong id="countdown">10</strong> segundos.</p>
+        <p class="optional">A participação no grupo é opcional. Seu Wi-Fi já está liberado.</p>
+      </div>
+
+      <footer><div class="support-highlight"><img src="i9tek.png" alt="i9TEK Informática" class="i9tek-logo" /></div></footer>
+    </section>
+  </main>
+  <script>
+    (() => {
+      let remaining = 10;
+      const counter = document.getElementById("countdown");
+      const timer = window.setInterval(() => {
+        remaining -= 1;
+        if (counter) counter.textContent = String(remaining);
+        if (remaining <= 0) {
+          window.clearInterval(timer);
+          window.close();
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
